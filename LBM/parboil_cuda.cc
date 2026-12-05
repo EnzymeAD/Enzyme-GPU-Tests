@@ -103,7 +103,7 @@ static pb_Timestamp record_async_times(struct pb_TimerSet* tset)
   enum pb_TimerID timer;
   for(next_interval = tset->async_markers; next_interval != last_marker; 
       next_interval = next_interval->next) {
-    float interval_time_ms;
+    float interval_time_ms = 0.0f;
     cudaEventElapsedTime(&interval_time_ms, *((cudaEvent_t *)next_interval->marker), 
                                          *((cudaEvent_t *)next_interval->next->marker));
     pb_Timestamp interval = (pb_Timestamp) (interval_time_ms * 1e3);
